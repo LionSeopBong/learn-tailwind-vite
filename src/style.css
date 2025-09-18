@@ -29,4 +29,7 @@
       transform: scale(1);
     }
   }
+
+  /* 중단점(break Point) 재정희 */
+  --breakpoint-sm: 30rem;
 }
