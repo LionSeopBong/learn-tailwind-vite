@@ -1,5 +1,4 @@
 body {
-  background-color: #ffc;
 }
 :root {
   /* Color */
@@ -32,6 +31,8 @@ body {
   --extra-large-spacing: 3.75rem; /* 60px - Large Screen 상단 여백 */
 
   --line-normal: 1.5; /* 부제목 줄간격 */
+
+  --card-height: 500px /* 카드 크기 */;
 }
 
 /* CSS style */
@@ -47,7 +48,9 @@ body {
   background-repeat: no-repeat;
   background-position: 50% 0;
   background-size: cover;
+
   block-size: 500px;
+
   padding-block-start: 40px;
   line-height: 1.5;
   letter-spacing: -0.02em;
@@ -65,6 +68,7 @@ body {
 
   .headline {
     font-size: var(--large-text);
+
     line-height: 1;
 
     @media (min-width: 1024px) {
@@ -148,63 +152,60 @@ body {
 /* 카드 컴포넌트 별 배경 이미지- image-set() 함수 적용 */
 
 .ipad-pro {
-  background-image: image-set(url(/src/assets/apple/ipad_pro.avif) 1x, url(/src/assets/apple/ipad_pro_2x.avif) 2x);
+  background-image: image-set(url(/src/assets/images/apple/ipad_pro.avif) 1x, url(/src/assets/images/apple/ipad_pro_2x.avif) 2x);
 
   @media (min-width: 1024px) {
-    background-image: image-set(url(/src/assets/apple/ipad_pro_wide.avif) 1x, url(/src/assets/apple/ipad_pro_wide_2x.avif) 2x);
+    background-image: image-set(url(/src/assets/images/apple/ipad_pro_wide.avif) 1x, url(/src/assets/images/apple/ipad_pro_wide_2x.avif) 2x);
   }
 }
 
 .ipad-air {
-  background-image: image-set(url(/src/assets/apple/ipad_air.avif) 1x, url(/src/assets/apple/ipad_air_2x.avif) 2x);
+  background-image: image-set(url(/src/assets/images/apple/ipad_air.avif) 1x, url(/src/assets/images/apple/ipad_air_2x.avif) 2x);
 
   @media (min-width: 1024px) {
-    background-image: image-set(url(/src/assets/apple/ipad_air_wide.avif) 1x, url(/src/assets/apple/ipad_air_wide_2x.avif) 2x);
+    background-image: image-set(url(/src/assets/images/apple/ipad_air_wide.avif) 1x, url(/src/assets/images/apple/ipad_air_wide_2x.avif) 2x);
   }
 }
 
 .iphone15-pro {
-  background-image: image-set(url(/src/assets/apple/iphone15_pro.avif) 1x, url(/src/assets/apple/iphone15_pro_2x.avif) 2x);
+  background-image: image-set(url(/src/assets/images/apple/iphone15_pro.avif) 1x, url(/src/assets/images/apple/iphone15_pro_2x.avif) 2x);
 
   @media (min-width: 1024px) {
-    background-image: image-set(url(/src/assets/apple/iphone15_pro_wide.avif) 1x, url(/src/assets/apple/iphone15_pro_wide_2x.avif) 2x);
+    background-image: image-set(url(/src/assets/images/apple/iphone15_pro_wide.avif) 1x, url(/src/assets/images/apple/iphone15_pro_wide_2x.avif) 2x);
   }
 }
 
 .iphone15 {
-  background-image: image-set(url(/src/assets/apple/iphone15.avif) 1x, url(/src/assets/apple/iphone15_2x.avif) 2x);
+  background-image: image-set(url(/src/assets/images/apple/iphone15.avif) 1x, url(/src/assets/images/apple/iphone15_2x.avif) 2x);
 }
 
 .apple-watch {
-  background-image: image-set(url(/src/assets/apple/apple_watch.avif) 1x, url(/src/assets/apple/apple_watch_2x.avif) 2x);
+  background-image: image-set(url(/src/assets/images/apple/apple_watch.avif) 1x, url(/src/assets/images/apple/apple_watch_2x.avif) 2x);
 }
 
 .macbook-air {
-  background-image: image-set(url(/src/assets/apple/macbook_air.avif) 1x, url(/src/assets/apple/macbook_air_2x.avif) 2x);
+  background-image: image-set(url(/src/assets/images/apple/macbook_air.avif) 1x, url(/src/assets/images/apple/macbook_air_2x.avif) 2x);
 }
 
 .airpods-pro {
-  background-image: image-set(url(/src/assets/apple/airpods_pro.avif) 1x, url(/src/assets/apple/airpods_pro_2x.avif) 2x);
+  background-image: image-set(url(/src/assets/images/apple/airpods_pro.avif) 1x, url(/src/assets/images/apple/airpods_pro_2x.avif) 2x);
 }
 
-/* .ipad-pro {
-  background-image: url(/src/assets/apple/ipad_pro.avif);
+/* 카드 레이아웃 */
+.product-list {
+  --column-count: 1;
 
-  @media (min-device-pixel-ratio: 2), (min-resolution: 192dpi){
-    background-image: url(/src/assets/apple/ipad_pro_2x.avif);
+  display: grid;
+  grid-template-columns: repeat(var(--column-count), minmax(300px, 1fr));
+  gap: 20px;
 
-  }
   @media (min-width: 1024px) {
-    background-image: url(/src/assets/apple/ipad_pro_wide.avif);
-  }
-}
+    --column-count: 2;
 
-@media (min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-  .ipad-pro {
-    background-image: url(/src/assets/apple/ipad_pro_2x.avif);
-
-    @media (min-width: 1024px) {
-      background-image: url(/src/assets/apple/ipad_pro_wide_2x.avif);
+    .ipad-pro,
+    .ipad-air,
+    .iphone15-pro {
+      grid-column: span 2;
     }
   }
-} */
+}
